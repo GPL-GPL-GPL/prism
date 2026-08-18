@@ -1,0 +1,17 @@
+{
+  "name": "prism",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Prism — free MiniMeters / VISION 4X-style audio visualizer suite for use alongside Ableton Live.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vite": "^6.0.0"
+  }
+}

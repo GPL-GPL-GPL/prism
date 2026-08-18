@@ -1,0 +1,401 @@
+:root {
+  --bg: #07080c;
+  --panel: #0b0d14;
+  --panel-edge: rgba(255, 255, 255, 0.06);
+  --text: #e8ecf4;
+  --text-dim: #8b93a7;
+  --accent: #58f0d2;
+  --accent2: #b26bff;
+  --danger: #ff4d6d;
+  --bar-h: 44px;
+  --gap: 6px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-size: 13px;
+  user-select: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ---------- top bar ---------- */
+#topbar {
+  height: var(--bar-h);
+  flex: 0 0 var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+  border-bottom: 1px solid var(--panel-edge);
+  transition: margin-top 0.25s ease;
+}
+
+body.zen #topbar {
+  margin-top: calc(-1 * var(--bar-h));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: conic-gradient(from 200deg, var(--accent), var(--accent2), var(--accent));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.brand-name {
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.seg {
+  display: flex;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.seg button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 11px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.seg button:hover {
+  color: var(--text);
+}
+
+.seg button.active {
+  color: #04060a;
+  background: var(--accent);
+  font-weight: 600;
+}
+
+select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  padding: 5px 10px;
+  cursor: pointer;
+  max-width: 220px;
+}
+
+select option {
+  background: var(--panel);
+}
+
+.readout {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+#lufs-readout {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#clip-light {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+#clip-light.lit {
+  background: var(--danger);
+  box-shadow: 0 0 10px var(--danger);
+}
+
+/* ---------- stage / module grid ---------- */
+#stage {
+  flex: 1;
+  display: grid;
+  gap: var(--gap);
+  padding: var(--gap);
+  min-height: 0;
+}
+
+#stage.layout-quad {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+#stage.layout-strip {
+  grid-template-columns: 2.2fr 1.2fr 1fr 0.8fr;
+  grid-template-rows: 1fr;
+}
+
+#stage.layout-studio {
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+
+#stage.layout-focus {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.module {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}
+
+.module canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.module .tag {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  z-index: 3;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--text-dim);
+  opacity: 0.55;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.module .variant-btn {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  z-index: 3;
+  appearance: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.module:hover .variant-btn {
+  opacity: 0.9;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.module.maxi {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  border-radius: 0;
+  border: 0;
+}
+
+/* ---------- hint toast ---------- */
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  z-index: 100;
+  background: rgba(10, 12, 18, 0.92);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  color: var(--text);
+  max-width: 520px;
+  text-align: center;
+  line-height: 1.5;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.3s;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 8px;
+  padding: 4px 6px 4px 10px;
+  font-size: 11px;
+  color: var(--text);
+  max-width: 180px;
+}
+
+.chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 1px 3px;
+}
+
+.chip button:hover {
+  color: var(--danger);
+}
+
+#frozen-badge {
+  background: color-mix(in srgb, var(--accent2) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent2) 45%, transparent);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+body.dropping::after {
+  content: "drop to set reference curve";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  background: color-mix(in srgb, var(--accent) 10%, rgba(0, 0, 0, 0.6));
+  border: 2px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  pointer-events: none;
+}
+
+/* ---------- one-click start overlay ---------- */
+#go-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+#go-btn {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 20px;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--accent) 22%, var(--panel)),
+    color-mix(in srgb, var(--accent2) 18%, var(--panel))
+  );
+  color: var(--text);
+  padding: 34px 56px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 60px color-mix(in srgb, var(--accent) 25%, transparent);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#go-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 90px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.go-icon {
+  font-size: 34px;
+  color: var(--accent);
+}
+
+.go-label {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.go-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.go-alt button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.go-alt button:hover {
+  color: var(--text);
+}
